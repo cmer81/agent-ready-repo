@@ -1,18 +1,18 @@
-# Décisions d'architecture (ADR)
+# Architecture decisions (ADRs)
 
-Un fichier par décision, `NNNN-titre.md`, numérotation continue, modèle : [0000-template.md](0000-template.md).
+One file per decision, `NNNN-title.md`, numbered in sequence, template: [0000-template.md](0000-template.md).
 
-- Un ADR **Accepté** fait foi : on ne code rien qui le contredise.
-- Un ADR **Proposé** est un brouillon : [rôle] le tranche avant le premier code.
-- Pour changer d'avis, on écrit un nouvel ADR, qui fait passer l'ancien à **Remplacé par**.
+- An **Accepted** ADR is binding: nothing is coded that contradicts it.
+- A **Proposed** ADR is a draft: [role] settles it before the first line of code.
+- To change course, write a new ADR, which moves the old one to **Superseded by**.
 
-**Suivi** : un ADR qui entraîne du travail nomme le ticket ou l'epic qui le planifie. C'est ce ticket qui porte le jalon, donc la version visée, et l'avancement. Le statut reste dans l'ADR ; le ticket renvoie à l'ADR sans le recopier. Un ADR sans travail le dit : `aucun — <raison>`.
+**Tracking**: an ADR that creates work names the ticket or epic that plans it. That ticket carries the milestone, and so the target version, and the progress. The status stays in the ADR; the ticket links to the ADR without copying it. An ADR with no work says so: `none — <reason>`.
 
 <!--
-Si possible, générer ce tableau par un script et faire échouer la CI quand il n'est pas à jour :
-un index tenu à la main finit toujours par mentir.
+If possible, generate this table with a script and make CI fail when it is out of date:
+an index kept by hand always ends up wrong.
 -->
 
-| ADR | Décision | Statut | Suivi |
+| ADR | Decision | Status | Tracking |
 | --- | --- | --- | --- |
-| [0001](0001-….md) | [Première ligne de l'ADR] | [Statut] | [#NNN ou aucun — raison] |
+| [0001](0001-….md) | [First line of the ADR] | [Status] | [#NNN or none — reason] |

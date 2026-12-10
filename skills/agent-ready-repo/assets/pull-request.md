@@ -1,23 +1,23 @@
-## Demande et changement
+## Request and change
 
-- Ticket — [Lien et résultat attendu]
-- Changement — [Ce qui change pour l'utilisateur ou le système]
-- Décision liée — [ADR, si applicable]
+- Ticket: [Link and expected result]
+- Change: [What changes for the user or the system]
+- Related decision: [ADR, if any]
 
-## Vérifications
+## Checks
 
-| Contrôle | Commande ou lien | Résultat observé |
+| Check | Command or link | Observed result |
 | --- | --- | --- |
-| Avant le correctif, si TDD | [Commande du test ciblé] | [Échec observé et raison attendue] |
-| Après le correctif | [Même test, puis suite pertinente] | [Résultat observé] |
-| CI et vérifications complémentaires | [Lien ou commande] | [Résultat, ou contrôle non exécuté et raison] |
+| Before the fix, if TDD | [Targeted test command] | [Observed failure and expected reason] |
+| After the fix | [Same test, then the relevant suite] | [Observed result] |
+| CI and additional checks | [Link or command] | [Result, or check not run and why] |
 
-## Écarts et ajouts
+## Exceptions and additions
 
-- Dépendances ajoutées — [Quoi, pourquoi, licence, ou « aucune »]
-- Dérogations — [Lint ou contrôle contourné, au plus petit périmètre, avec la raison, ou « aucune »]
-- Règles ou décisions touchées — [AGENTS.md, ADR, ou « aucune »]
+- Added dependencies: [What, why, license, or "none"]
+- Exceptions: [Linter or check bypassed, in the smallest scope, with the reason, or "none"]
+- Rules or decisions affected: [AGENTS.md, ADR, or "none"]
 
-## Suivi
+## Follow-up
 
-[Docs mises à jour, points encore ouverts, vérifications à faire après la livraison. Appliquer la convention locale pour fermer le ticket.]
+[Docs updated, points still open, checks to run after the release. Follow the local convention for closing the ticket.]

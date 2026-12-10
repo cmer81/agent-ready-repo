@@ -1,44 +1,44 @@
-# Feuille de route
+# Roadmap
 
 <!--
-À créer seulement si aucun tableau de projet ne fait déjà foi. Sinon, pointer vers sa vue depuis AGENTS.md.
+Create this file only if no project board is already the source. Otherwise, point to its view from AGENTS.md.
 -->
 
-Ce que chaque version vise, dans quel ordre, et ce qui doit être vrai pour la publier. Le détail du travail est dans les tickets cités ; le pourquoi, dans les ADR ; ce qui est déjà livré, dans [l'historique].
+What each version aims for, in what order, and what must be true to release it. The details of the work are in the tickets cited; the why, in the ADRs; what has already shipped, in [the history].
 
-**Tenir ce fichier** :
+**Keeping this file**:
 
-- Chaque version prévue est dans **Maintenant** (la prochaine), **Ensuite** (placée, pas commencée) ou **Plus tard** (sans numéro).
-- Le jour où une version est en production, sa section part dans [l'historique], « En production » est mis à jour, et ce qui reste ouvert remonte dans « Restes ouverts ».
-- La version visée par un ticket est son jalon, pas son titre.
-- Placer, réordonner ou renuméroter une version est une décision de [rôle], datée ici. Un agent la propose, il ne la prend pas.
+- Each planned version is in **Now** (the next one), **Next** (placed, not started) or **Later** (no number).
+- The day a version reaches production, its section moves to [the history], "In production" is updated, and whatever is still open moves up to "Still open".
+- The version a ticket targets is its milestone, not its title.
+- Placing, reordering or renumbering a version is a decision for [role], dated here. An agent proposes it; it does not make it.
 
-## En production
+## In production
 
-| Composant | Version et date | Ce que l'utilisateur a, et comment on l'a vérifié |
+| Component | Version and date | What the user has, and how it was checked |
 | --- | --- | --- |
-| [Composant] | [Version, date] | [Résultat observable et vérification] |
+| [Component] | [Version, date] | [Observable result and check] |
 
-## Maintenant
+## Now
 
-Une tâche qui ne relève ni de cette section ni des restes ouverts se demande à [rôle] avant de commencer.
+A task that belongs neither to this section nor to "Still open" is cleared with [role] before starting.
 
-| Résultat attendu | Ticket ou jalon | Décision nécessaire |
+| Expected result | Ticket or milestone | Decision needed |
 | --- | --- | --- |
-| [Travail autorisé ou en cours] | [Lien] | [Décision en attente, si applicable] |
+| [Approved or ongoing work] | [Link] | [Pending decision, if any] |
 
-## Ensuite
+## Next
 
-| Version | Sujet | Condition pour démarrer |
+| Version | Topic | Condition to start |
 | --- | --- | --- |
-| [Version] | [Travail envisagé] | [Dépendance ou décision] |
+| [Version] | [Planned work] | [Dependency or decision] |
 
-## Restes ouverts
+## Still open
 
-| Reste | Venu de | Ticket |
+| Item | Came from | Ticket |
 | --- | --- | --- |
-| [Vérification incomplète ou travail restant] | [Version, ticket ou incident d'origine] | [Lien ou « sans ticket »] |
+| [Unfinished check or remaining work] | [Original version, ticket or incident] | [Link or "no ticket"] |
 
-## Plus tard, sans version attribuée
+## Later, no version assigned
 
-- [Sujet] — [ticket]
+- [Topic]: [ticket]

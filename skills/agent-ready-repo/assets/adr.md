@@ -1,27 +1,27 @@
-# [NNNN] — [Décision en une phrase, à l'infinitif ou sous forme de choix]
+# [NNNN] [The decision in one sentence, as an action or a choice]
 
-- **Statut** : Proposé | Accepté | Remplacé par [NNNN](NNNN-….md)
-- **Date** : [AAAA-MM-JJ]
-- **Suivi** : [#NNN, le ticket ou l'epic qui planifie le travail et porte son jalon] | aucun — [raison]
+- **Status**: Proposed | Accepted | Superseded by [NNNN](NNNN-….md)
+- **Date**: [YYYY-MM-DD]
+- **Tracking**: [#NNN, the ticket or epic that plans the work and carries its milestone] | none — [reason]
 
-## Contexte
+## Context
 
-[Le problème, les contraintes, ce qui oblige à décider maintenant.]
+[The problem, the constraints, what forces a decision now.]
 
-## Décision
+## Decision
 
-[Ce qui est décidé, en une phrase, puis les détails. Pour un ADR « Proposé » : l'orientation envisagée et la question précise à trancher, avec la personne qui tranche.]
+[What is decided, in one sentence, then the details. For a "Proposed" ADR: the direction being considered and the exact question to settle, with the person who settles it.]
 
 ## Alternatives
 
-| Option | Avantage | Coût ou limite |
+| Option | Benefit | Cost or limit |
 | --- | --- | --- |
-| [Option écartée] | [Avantage] | [Pourquoi elle est écartée] |
+| [Rejected option] | [Benefit] | [Why it was rejected] |
 
-## Conséquences
+## Consequences
 
-[Ce que la décision rend facile, difficile, obligatoire. Ce qui l'impose (lint, script, CI), ou « aucun garde-fou ».]
+[What the decision makes easy, hard, mandatory. What enforces it (linter, script, CI), or "no safeguard".]
 
 ---
 
-Un ADR accepté ne se réécrit pas : on en écrit un nouveau qui le remplace, et on passe l'ancien à « Remplacé par ». Un fichier par décision, numérotation continue.
+An accepted ADR is never rewritten: write a new one that replaces it, and move the old one to "Superseded by". One file per decision, numbered in sequence.
