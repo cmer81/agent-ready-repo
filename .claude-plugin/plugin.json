@@ -1,6 +1,6 @@
 {
   "name": "agent-ready-repo",
-  "description": "Transmet la méthode de travail d'une équipe à un agent IA : AGENTS.md et CLAUDE.md, ADR, feuille de route, définition de « terminé », preuves dans les PR.",
+  "description": "Passes a team's way of working on to an AI agent: AGENTS.md and CLAUDE.md, ADRs, roadmap, definition of done, evidence in pull requests.",
   "version": "0.2.0",
   "author": {
     "name": "cmer81",
@@ -9,5 +9,13 @@
   "homepage": "https://github.com/cmer81/agent-ready-repo",
   "repository": "https://github.com/cmer81/agent-ready-repo",
   "license": "MIT",
-  "keywords": ["agents-md", "claude-md", "adr", "roadmap", "definition-of-done", "pull-request", "methodologie"]
+  "keywords": [
+    "agents-md",
+    "claude-md",
+    "adr",
+    "roadmap",
+    "definition-of-done",
+    "pull-request",
+    "methodology"
+  ]
 }

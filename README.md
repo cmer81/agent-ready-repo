@@ -1,45 +1,45 @@
 # Agent-ready repo
 
-Un agent IA à qui l'on n'explique pas les procédures de l'équipe fait comme bon lui semble, exactement comme un nouveau venu. Cette skill aide une équipe à **écrire sa méthode de travail dans le dépôt**, pour que l'agent travaille comme un membre de l'équipe. Il sait quoi faire et dans quel ordre, où se trouve la vérité, ce qu'il n'a pas le droit de décider et comment prouver qu'une tâche est finie.
+An AI agent that nobody has told how the team works does whatever seems right to it, just like a newcomer. This skill helps a team **write its way of working down in the repository**, so the agent works like a member of the team. It knows what to do and in what order, where the truth lives, what it is not allowed to decide, and how to prove a task is done.
 
-La méthode vient du dépôt `cartes-modeles` d'[Infoclimat](https://www.infoclimat.fr), qui a été en grande partie développé avec des agents. [Des extraits réels](skills/agent-ready-repo/references/exemple-cartes-modeles.md) montrent ce qu'elle donne en production.
+The method comes from the `cartes-modeles` repository at [Infoclimat](https://www.infoclimat.fr), which was largely built with agents. [Real excerpts](skills/agent-ready-repo/references/example-cartes-modeles.md) show what it looks like in production.
 
-## La méthode en bref
+## The method in brief
 
-1. Tout ce qui compte est écrit dans le dépôt : l'agent arrive chaque matin sans mémoire.
-2. Une source par question, et elle prime. `AGENTS.md` route ; `docs/` détaille.
-3. La feuille de route dit quoi faire ; hors d'elle, on demande.
-4. Une décision durable a son ADR. Un ADR accepté fait foi ; pour changer d'avis, on en écrit un nouveau.
-5. Un résultat se prouve : un test vu en échec avant le changement, puis vert après.
-6. Les gestes irréversibles (priorités, versions, publication) restent humains : l'agent propose.
-7. Chaque règle dit pourquoi, idéalement avec l'incident qui l'a fait naître.
-8. Ce qui peut être imposé par un outil (lint, script, CI) l'est.
-9. Une erreur répétée devient une règle. C'est ainsi que la méthode s'améliore.
+1. Everything that matters is written in the repository: the agent arrives every morning with no memory.
+2. One source per question, and it wins. `AGENTS.md` routes; `docs/` holds the detail.
+3. The roadmap says what to work on; for anything else, ask first.
+4. A lasting decision gets an ADR. An accepted ADR is binding; to change course, write a new one.
+5. A result is proven: a test seen failing before the change, then passing after.
+6. Irreversible actions (priorities, versions, releases) stay with humans: the agent proposes.
+7. Every rule says why, ideally with the incident that created it.
+8. What a tool can enforce (linter, script, CI), a tool enforces.
+9. A repeated mistake becomes a rule. That is how the method improves.
 
-Le détail et le déroulé sont dans [la skill](skills/agent-ready-repo/SKILL.md).
+The details and the workflow are in [the skill](skills/agent-ready-repo/SKILL.md).
 
-## Installer
+## Install
 
-### Claude Code, comme plugin
+### Claude Code, as a plugin
 
-Dans une session Claude Code :
+In a Claude Code session:
 
 ```text
 /plugin install agent-ready-repo --marketplace cmer81/agent-ready-repo
 ```
 
-Avant Claude Code 2.1.275, ou depuis un terminal :
+Before Claude Code 2.1.275, or from a terminal:
 
 ```sh
 claude plugin marketplace add cmer81/agent-ready-repo
 claude plugin install agent-ready-repo@agent-ready-repo
 ```
 
-Le plugin est installé pour vous seul. Ajoutez `--scope project` pour l'activer pour tous ceux qui travaillent sur le dépôt. La skill s'appelle alors `/agent-ready-repo:agent-ready-repo`, et Claude la charge aussi seul quand la demande s'y prête.
+The plugin is installed for you only. Add `--scope project` to turn it on for everyone working on the repository. The skill is then called `/agent-ready-repo:agent-ready-repo`, and Claude also loads it on its own when a request fits.
 
-### Claude Code, par copie
+### Claude Code, by copying
 
-Depuis la racine du projet cible :
+From the root of the target project:
 
 ```sh
 git clone https://github.com/cmer81/agent-ready-repo.git ../agent-ready-repo
@@ -47,9 +47,9 @@ mkdir -p .claude/skills
 cp -R ../agent-ready-repo/skills/agent-ready-repo .claude/skills/
 ```
 
-Versionné dans `.claude/skills/`, elle sert à toute l'équipe ; dans `~/.claude/skills/`, à vous seul, sur tous vos projets. Elle s'appelle `/agent-ready-repo`.
+Committed in `.claude/skills/`, it serves the whole team; in `~/.claude/skills/`, only you, across all your projects. It is called `/agent-ready-repo`.
 
-Si le dépôt sert aussi à d'autres agents, gardez une seule copie dans `.agents/skills/` et faites un lien pour Claude Code :
+If the repository also serves other agents, keep a single copy in `.agents/skills/` and add a link for Claude Code:
 
 ```sh
 mkdir -p .agents/skills .claude/skills
@@ -57,19 +57,19 @@ cp -R ../agent-ready-repo/skills/agent-ready-repo .agents/skills/
 ln -s ../../.agents/skills/agent-ready-repo .claude/skills/agent-ready-repo
 ```
 
-### Claude sur le web et dans l'application
+### Claude on the web and in the app
 
 ```sh
 cd agent-ready-repo/skills && zip -r agent-ready-repo.zip agent-ready-repo
 ```
 
-Dans Claude, ouvrez **Customize → Skills**, cliquez **+**, puis **Create skill → Upload a skill**, et choisissez le ZIP. L'exécution de code doit être activée (**Settings → Capabilities**). Dans une organisation Team ou Enterprise, c'est un administrateur qui l'autorise. La skill reste privée à votre compte.
+In Claude, open **Customize → Skills**, click **+**, then **Create skill → Upload a skill**, and choose the ZIP. Code execution must be turned on (**Settings → Capabilities**). In a Team or Enterprise organization, an admin allows it. The skill stays private to your account.
 
-Sans accès au dépôt, Claude y sert surtout à mener l'entretien avec l'équipe et à rédiger les fichiers. Pour l'examen d'un dépôt, préférez Claude Code.
+Without access to the repository, Claude is mostly useful there for running the interview with the team and drafting the files. To review a repository, use Claude Code.
 
 ### Codex
 
-Depuis la racine du projet cible :
+From the root of the target project:
 
 ```sh
 git clone https://github.com/cmer81/agent-ready-repo.git ../agent-ready-repo
@@ -77,36 +77,38 @@ mkdir -p .agents/skills
 cp -R ../agent-ready-repo/skills/agent-ready-repo .agents/skills/
 ```
 
-La skill s'appelle `$agent-ready-repo`.
+The skill is called `$agent-ready-repo`.
 
-### Autres agents
+### Other agents
 
-Copiez le dossier complet `skills/agent-ready-repo` à l'emplacement indiqué par la documentation de l'agent pour le format [Agent Skills](https://agentskills.io/specification). Les modèles et les exemples doivent rester à côté de `SKILL.md`. Si le dossier existe déjà, comparez son contenu avant de le remplacer.
+Copy the whole `skills/agent-ready-repo` folder to the location your agent's documentation gives for the [Agent Skills](https://agentskills.io/specification) format. The templates and examples must stay next to `SKILL.md`. If the folder already exists, compare its contents before replacing it.
 
-## Essayer
+## Try it
 
-Commencez par un examen, sans rien modifier, sur un ticket que vous connaissez déjà :
+Start with a review that changes nothing, on a ticket you already know:
 
-> Utilise la skill agent-ready-repo pour examiner ce dépôt à partir de l'issue #42. Indique où tu as trouvé la priorité, les règles locales, la commande de test et ce qu'on doit mettre dans la PR. Propose les ajouts utiles sans modifier le dépôt.
+> Use the agent-ready-repo skill to review this repository starting from issue #42. Tell me where you found the priority, the local rules, the test command and what the PR must contain. Propose useful additions without changing the repository.
 
-Puis faites écrire ce qui n'est écrit nulle part :
+Then have it write down what is written nowhere:
 
-> Avec la skill agent-ready-repo, pose-moi les questions de l'entretien pour écrire notre méthode : qui décide quoi, ce qu'un agent ne doit jamais faire, et les incidents qui nous ont appris quelque chose.
+> With the agent-ready-repo skill, ask me the interview questions to write down our method: who decides what, what an agent must never do, and the incidents that taught us something.
 
-Remplacez `#42` par un ticket de votre projet. Si l'agent hésite entre deux sources qui se contredisent, demandez-lui de citer les deux. L'équipe indique ensuite dans `AGENTS.md` laquelle fait foi.
+Replace `#42` with a ticket from your project. If the agent hesitates between two sources that contradict each other, ask it to cite both. The team then states in `AGENTS.md` which one wins.
 
-## Contenu
+The skill works in any language: the agent writes the files in the team's language.
 
-- [La skill](skills/agent-ready-repo/SKILL.md) : les principes, le déroulé (examiner, recueillir, constater, mettre en place, vérifier) et les limites.
-- Les modèles :
-  - [AGENTS.md](skills/agent-ready-repo/assets/modele-AGENTS.md)
-  - [un ADR](skills/agent-ready-repo/assets/adr.md) et [l'index des ADR](skills/agent-ready-repo/assets/adr-readme.md)
-  - [la feuille de route](skills/agent-ready-repo/assets/roadmap.md)
-  - [la description d'une PR](skills/agent-ready-repo/assets/pull-request.md)
-  - [un rôle de relecteur pour Claude Code](skills/agent-ready-repo/assets/gardien-regles.md)
-- [L'entretien](skills/agent-ready-repo/references/entretien.md) : les questions qui font sortir la méthode des têtes.
-- Deux exemples : [extraits réels de cartes-modeles](skills/agent-ready-repo/references/exemple-cartes-modeles.md) et [un fil rouge fictif](skills/agent-ready-repo/references/exemple-fil-rouge.md), qui suit une décision jusqu'à la livraison.
+## Contents
 
-Une équipe qui suit déjà ses priorités dans un tableau de projet (GitHub Projects, Linear, Jira) n'a pas besoin de feuille de route en fichier. Elle pointe vers cette vue depuis `AGENTS.md`.
+- [The skill](skills/agent-ready-repo/SKILL.md): the principles, the workflow (review, gather, report, set up, test) and the limits.
+- Templates:
+  - [AGENTS.md](skills/agent-ready-repo/assets/AGENTS.template.md)
+  - [an ADR](skills/agent-ready-repo/assets/adr.md) and [the ADR index](skills/agent-ready-repo/assets/adr-readme.md)
+  - [the roadmap](skills/agent-ready-repo/assets/roadmap.md)
+  - [the PR description](skills/agent-ready-repo/assets/pull-request.md)
+  - [a reviewer role for Claude Code](skills/agent-ready-repo/assets/rules-keeper.md)
+- [The interview](skills/agent-ready-repo/references/interview.md): the questions that get the method out of people's heads.
+- Two examples: [real excerpts from cartes-modeles](skills/agent-ready-repo/references/example-cartes-modeles.md) and [a fictional walkthrough](skills/agent-ready-repo/references/example-walkthrough.md) that follows a decision all the way to the release.
 
-[Licence MIT](LICENSE)
+A team that already tracks its priorities on a project board (GitHub Projects, Linear, Jira) does not need a roadmap file. It points to that view from `AGENTS.md`.
+
+[MIT License](LICENSE)

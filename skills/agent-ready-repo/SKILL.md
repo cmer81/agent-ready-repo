@@ -1,91 +1,91 @@
 ---
 name: agent-ready-repo
-description: Transmet la méthode de travail d'une équipe à un agent IA pour qu'il se comporte comme un membre de l'équipe — AGENTS.md et CLAUDE.md, ADR, feuille de route, définition de « terminé », preuves dans les PR, règles et gestes réservés aux humains. À utiliser pour rendre un dépôt « agent-ready », écrire ou relire AGENTS.md / CLAUDE.md, mettre en place des ADR ou un modèle de PR, ou vérifier qu'un agent peut reprendre un ticket seul. Use when making a repo agent-ready, onboarding an AI agent onto a team's workflow, or writing AGENTS.md, CLAUDE.md, ADRs, a definition of done or a PR template.
+description: Passes a team's way of working on to an AI agent so that it behaves like a member of the team. Covers AGENTS.md and CLAUDE.md, ADRs, a roadmap, a definition of done, evidence in pull requests, rules, and the actions reserved for humans. Use when making a repo agent-ready, onboarding an AI agent onto a team's workflow, writing or reviewing AGENTS.md or CLAUDE.md, setting up ADRs or a PR template, or checking that an agent can pick up a ticket on its own. Also use for requests in French such as « rendre un dépôt agent-ready », « écrire un AGENTS.md » or « faire travailler l'IA comme l'équipe ».
 ---
 
-# Faire d'un agent IA un membre de l'équipe
+# Make an AI agent a member of the team
 
-Un agent à qui l'on n'a pas expliqué les façons de faire de l'équipe fait comme bon lui semble, comme le ferait un nouveau venu. Cette skill aide à écrire la méthode de l'équipe dans le dépôt, là où humains et agents la retrouvent, puis à vérifier qu'elle suffit pour reprendre un ticket.
+An agent that nobody has told how the team works does whatever seems right to it, just as a newcomer would. This skill helps write the team's method down in the repository, where people and agents both find it, and then checks that it is enough to pick up a ticket.
 
-Se représenter l'agent comme un collègue compétent qui arrive chaque matin **sans mémoire**. Il ne sait que ce qui est écrit dans le dépôt. Face à un trou, il ne s'arrête pas pour demander : il comble avec quelque chose de plausible. Et il applique ce qu'il lit à la lettre. Les principes ci-dessous en découlent.
+Think of the agent as a capable colleague who arrives every morning **with no memory**. It knows only what is written in the repository. When it hits a gap, it does not stop to ask: it fills the gap with something plausible. And it applies what it reads to the letter. The principles below follow from this.
 
-## Les principes de la méthode
+## The principles of the method
 
-Chaque principe vient avec sa raison : c'est elle qui permet de l'appliquer dans un cas imprévu.
+Each principle comes with its reason. The reason is what lets the agent apply it to a case nobody planned for.
 
-1. **Tout ce qui compte est écrit dans le dépôt.** Ce qui reste à l'oral ou dans une messagerie n'existe pas pour l'agent.
-2. **Une source par question, et elle prime.** `AGENTS.md` route vers les sources ; `docs/` détaille. Deux sources qui disent la même chose finissent par diverger, et l'agent choisira l'une au hasard.
-3. **La feuille de route dit quoi faire ; hors d'elle, on demande.** Un agent volontaire attaque le premier ticket ouvert, souvent déjà livré ou pas prioritaire.
-4. **Une décision durable a son ADR.** Un ADR accepté fait foi ; un ADR proposé ne se code pas ; pour changer d'avis, on écrit un nouvel ADR. Sans le contexte d'un choix, l'agent « corrige » ce qui était délibéré.
-5. **Un résultat se prouve.** Un test vu en échec avant le changement, puis vert après ; les contrôles non exécutés sont signalés. Déclarer « ça marche » sans preuve est l'échec le plus courant d'un agent.
-6. **Les gestes irréversibles restent humains.** Priorités, versions, publication, protections, secrets : l'agent propose, il ne décide pas. Un nouveau venu a lui aussi des limites de rôle.
-7. **Chaque règle dit pourquoi**, idéalement avec l'incident qui l'a fait naître (« le disque s'est rempli trois fois, #890 »). Une règle sans raison est appliquée au mot près, ou contournée.
-8. **Ce qui peut être imposé par un outil l'est** : compilateur, lint, script, CI. La doc explique pourquoi. On n'assouplit jamais un contrôle pour faire passer un changement : on le signale. Un texte s'oublie, humain comme agent ; un contrôle, non.
-9. **Une erreur répétée devient une règle** : d'abord un contrôle, à défaut une ligne dans le fichier concerné. C'est cette boucle qui transforme la méthode en intelligence commune qui s'améliore.
+1. **Everything that matters is written in the repository.** What stays in meetings or chat threads does not exist for the agent.
+2. **One source per question, and it wins.** `AGENTS.md` points to the sources; `docs/` holds the detail. Two sources that say the same thing end up disagreeing, and the agent picks one at random.
+3. **The roadmap says what to work on; for anything else, ask first.** An eager agent grabs the first open ticket, which is often already shipped or not a priority.
+4. **A lasting decision gets an ADR.** An accepted ADR is binding; a proposed ADR is not coded; to change course, write a new ADR. Without the context of a choice, the agent "fixes" what was deliberate.
+5. **A result is proven.** A test seen failing before the change, then passing after; checks that were not run are reported. Saying "it works" without evidence is the most common agent failure.
+6. **Irreversible actions stay with humans.** Priorities, versions, releases, branch protection, secrets: the agent proposes, it does not decide. A newcomer has role limits too.
+7. **Every rule says why**, ideally with the incident that created it ("the disk filled up three times, #890"). A rule without a reason gets applied word for word, or worked around.
+8. **What a tool can enforce, a tool enforces**: compiler, linter, script, CI. The docs explain why. A check is never loosened to let a change through: report the problem instead. People and agents forget text; a check does not forget.
+9. **A repeated mistake becomes a rule**: a check first, or failing that a line in the relevant file. This loop is what turns the method into shared team knowledge that keeps improving.
 
-[L'exemple réel](references/exemple-cartes-modeles.md) montre ces principes en place dans un dépôt de production.
+[The real-world example](references/example-cartes-modeles.md) shows these principles at work in a production repository.
 
-## Déroulé
+## Workflow
 
-### 1. Examiner l'existant
+### 1. Review what exists
 
-- Lire les instructions à la racine et dans les dossiers : `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, `CONTRIBUTING.md`, `README.md`. Noter les doublons et les contradictions entre fichiers.
-- Repérer où vivent la priorité, le détail des tâches, les décisions et l'historique des livraisons : tableau de projet, jalons, feuille de route, ADR, `CHANGELOG`, releases.
-- Relever les commandes réellement exécutées, en priorité celles de la CI : `.github/workflows/`, `Makefile`, `justfile`, scripts de `package.json`, `pyproject.toml`, `Cargo.toml`, `.pre-commit-config.yaml`, `mise.toml`.
-- Relever les limites d'autorisation : `CODEOWNERS`, protections de branche, workflow de publication.
+- Read the instructions at the root and in subfolders: `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, `CONTRIBUTING.md`, `README.md`. Note duplicates and contradictions between files.
+- Find where priorities, task details, decisions and release history live: project board, milestones, roadmap, ADRs, `CHANGELOG`, releases.
+- List the commands that actually run, starting with CI: `.github/workflows/`, `Makefile`, `justfile`, `package.json` scripts, `pyproject.toml`, `Cargo.toml`, `.pre-commit-config.yaml`, `mise.toml`.
+- List the permission boundaries: `CODEOWNERS`, branch protection, release workflow.
 
-Utiliser uniquement les sources accessibles et ne rien modifier à ce stade.
+Use only the sources you can access, and change nothing at this stage.
 
-### 2. Recueillir ce qui n'est pas écrit
+### 2. Gather what is not written down
 
-La méthode d'une équipe ne se déduit pas du code. Poser à l'équipe les questions de [l'entretien](references/entretien.md), en commençant par : qui décide quoi, quels gestes sont irréversibles, quels incidents ont déjà eu lieu, quelles erreurs reviennent. Ne jamais inventer une réponse : écrire « à trancher » avec la question posée.
+A team's method cannot be read from the code. Ask the team the questions in [the interview](references/interview.md), starting with: who decides what, which actions cannot be undone, which incidents have already happened, which mistakes keep coming back. Never invent an answer: write "to be decided" with the question that was asked.
 
-### 3. Rendre le constat
+### 3. Report the findings
 
-Pour un examen, rendre ce tableau sans modifier aucun fichier :
+For a review, return this table without changing any file:
 
-| Question | Source trouvée (chemin ou lien) | État | Proposition |
+| Question | Source found (path or link) | Status | Proposal |
 | --- | --- | --- | --- |
-| Quel travail est prioritaire ? | … | ok, manquant, contradictoire ou introuvable | … |
+| Which work has priority? | … | ok, missing, contradictory or not found | … |
 
-Le suivre de deux listes : les **décisions à faire trancher** par l'équipe, puis les **ajouts proposés**, du plus utile au moins utile.
+Follow it with two lists: the **decisions the team must make**, then the **proposed additions**, most useful first.
 
-### 4. Mettre en place
+### 4. Set it up
 
-Quand la mise en place est demandée, mettre à jour les fichiers autorisés en gardant les conventions de l'équipe. Relier une source existante plutôt que la recopier.
+When the setup is requested, update the files you are allowed to change and keep the team's conventions. Link to an existing source rather than copying it. Write in the team's language: translate the templates when the team does not work in English.
 
-| Fichier | Rôle | Modèle |
+| File | Role | Template |
 | --- | --- | --- |
-| `AGENTS.md` à la racine | Point d'entrée : route vers les sources, règles, commandes, « terminé » | [AGENTS.md](assets/modele-AGENTS.md) |
-| `<dossier>/AGENTS.md` | Règles locales d'un composant ; prime dans son périmètre | le même, réduit |
-| `CLAUDE.md` à côté de chaque `AGENTS.md` | Fait lire `AGENTS.md` à Claude Code, sans copie | une seule ligne : `@AGENTS.md` |
-| `docs/adr/NNNN-titre.md` | Une décision durable | [ADR](assets/adr.md) |
-| `docs/adr/README.md` | Règles et index des ADR | [index des ADR](assets/adr-readme.md) |
-| `docs/roadmap.md` | Priorités et livraisons, si aucun tableau de projet ne fait déjà foi | [feuille de route](assets/roadmap.md) |
-| `.github/pull_request_template.md` | Relie demande, changement et preuves | [PR](assets/pull-request.md) |
-| `.claude/agents/gardien-regles.md` | Relecteur de la définition de « terminé », pour Claude Code | [gardien](assets/gardien-regles.md) |
+| `AGENTS.md` at the root | Entry point: routes to the sources, rules, commands, definition of done | [AGENTS.md](assets/AGENTS.template.md) |
+| `<folder>/AGENTS.md` | Local rules for one component; wins within its folder | the same, shorter |
+| `CLAUDE.md` next to each `AGENTS.md` | Makes Claude Code read `AGENTS.md`, without a copy | one line: `@AGENTS.md` |
+| `docs/adr/NNNN-title.md` | One lasting decision | [ADR](assets/adr.md) |
+| `docs/adr/README.md` | ADR rules and index | [ADR index](assets/adr-readme.md) |
+| `docs/roadmap.md` | Priorities and releases, if no project board already is the source | [roadmap](assets/roadmap.md) |
+| `.github/pull_request_template.md` | Links the request, the change and the evidence | [PR](assets/pull-request.md) |
+| `.claude/agents/rules-keeper.md` | Reviews a change against the definition of done, for Claude Code | [rules keeper](assets/rules-keeper.md) |
 
-- Un seul texte pour tous les agents : `AGENTS.md` fait foi, les fichiers propres à un outil (`CLAUDE.md`, règles Cursor, instructions Copilot) y renvoient sans rien recopier. Claude Code ne lit `AGENTS.md` directement que si aucun `CLAUDE.md` n'existe ; un `CLAUDE.md` réduit à `@AGENTS.md` fonctionne dans tous les cas. Un `CLAUDE.md` existant qui contient des règles : les déplacer dans `AGENTS.md`, puis le réduire à l'import.
-- Garder `AGENTS.md` court : il est relu à chaque session. Le détail va dans `docs/`, derrière un tableau « À lire quand… ».
-- Proposer un garde-fou pour chaque règle qui peut être outillée (lint, script, test, index généré et vérifié par la CI). L'écrire seulement si c'est demandé.
+- One text for every agent: `AGENTS.md` is the source, and tool-specific files (`CLAUDE.md`, Cursor rules, Copilot instructions) point to it without copying anything. Claude Code reads `AGENTS.md` directly only when no `CLAUDE.md` exists; a `CLAUDE.md` that contains only `@AGENTS.md` works in every case. If an existing `CLAUDE.md` holds rules, move them to `AGENTS.md`, then cut it down to the import.
+- Keep `AGENTS.md` short: it is read at every session. Detail goes in `docs/`, behind a "Read when…" table.
+- Propose a safeguard for every rule that a tool can enforce (linter, script, test, an index generated and checked by CI). Write it only when asked.
 
-[L'exemple fil rouge](references/exemple-fil-rouge.md) montre comment un ADR, un ticket, une PR et la feuille de route se répondent.
+[The walkthrough](references/example-walkthrough.md) shows how an ADR, a ticket, a PR and the roadmap answer each other.
 
-### 5. Vérifier sur un ticket réel
+### 5. Test on a real ticket
 
-Prendre un ticket que l'équipe connaît et le parcourir comme un nouveau venu. Retrouver :
+Take a ticket the team knows well and work through it as a newcomer would. Find:
 
-- la demande et son critère d'acceptation ;
-- sa priorité et la version visée ;
-- les règles du composant touché et les décisions qui s'appliquent ;
-- la commande pour lancer un test ciblé, puis toute la suite ;
-- les preuves à joindre à la PR ;
-- qui valide et qui publie.
+- the request and its acceptance criterion;
+- its priority and target version;
+- the rules for the component it touches and the decisions that apply;
+- the command to run one targeted test, then the whole suite;
+- the evidence the PR needs;
+- who approves and who releases.
 
-Signaler ce qui est introuvable ou contradictoire. C'est la vraie mesure : un collègue qui arrive demain doit pouvoir faire le même parcours.
+Report what cannot be found or contradicts something else. This is the real measure: a colleague who joins tomorrow must be able to follow the same path.
 
-## Limites
+## Limits
 
-- Ne modifier ni ticket, ni jalon, ni CI, ni protection de branche, ni publication sans demande explicite : proposer le changement.
-- Ne pas inventer de règle, de commande ou de responsable : marquer « à trancher ».
-- Quand deux sources se contredisent, citer les deux et faire trancher l'équipe ; la réponse va dans `AGENTS.md`.
+- Do not change tickets, milestones, CI, branch protection or releases without an explicit request: propose the change.
+- Do not invent a rule, a command or an owner: mark it "to be decided".
+- When two sources contradict each other, cite both and let the team decide; the answer goes in `AGENTS.md`.
