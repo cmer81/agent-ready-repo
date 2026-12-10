@@ -1,26 +1,27 @@
-# ADR [identifiant] — [Décision en une phrase]
+# [NNNN] — [Décision en une phrase, à l'infinitif ou sous forme de choix]
 
-- Statut initial — Proposé
-- Date — [AAAA-MM-JJ]
-- Suivi — [Tickets liés, s’ils existent]
-- Décision liée — [ADR remplacé, si applicable]
+- **Statut** : Proposé | Accepté | Remplacé par [NNNN](NNNN-….md)
+- **Date** : [AAAA-MM-JJ]
+- **Suivi** : [#NNN, le ticket ou l'epic qui planifie le travail et porte son jalon] | aucun — [raison]
 
 ## Contexte
 
-[Quel problème impose une décision ? Quelles contraintes ou observations influencent le choix ?]
-
-## Options étudiées
-
-| Option | Avantage | Coût ou limite |
-| --- | --- | --- |
-| [Option A] | [Avantage] | [Coût ou limite] |
-| [Option B] | [Avantage] | [Coût ou limite] |
+[Le problème, les contraintes, ce qui oblige à décider maintenant.]
 
 ## Décision
 
-[Choix retenu ou proposé, raison principale et périmètre.]
-[Après validation, relever le statut, la date et l’autorité qui a tranché selon les usages de l’équipe.]
+[Ce qui est décidé, en une phrase, puis les détails. Pour un ADR « Proposé » : l'orientation envisagée et la question précise à trancher, avec la personne qui tranche.]
+
+## Alternatives
+
+| Option | Avantage | Coût ou limite |
+| --- | --- | --- |
+| [Option écartée] | [Avantage] | [Pourquoi elle est écartée] |
 
 ## Conséquences
 
-[Travail de suivi, contrats touchés et vérifications à faire. Relier les tickets et préciser les compromis acceptés.]
+[Ce que la décision rend facile, difficile, obligatoire. Ce qui l'impose (lint, script, CI), ou « aucun garde-fou ».]
+
+---
+
+Un ADR accepté ne se réécrit pas : on en écrit un nouveau qui le remplace, et on passe l'ancien à « Remplacé par ». Un fichier par décision, numérotation continue.
