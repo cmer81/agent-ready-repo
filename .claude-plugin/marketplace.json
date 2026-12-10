@@ -1,0 +1,24 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "agent-ready-repo",
+  "description": "Skill pour transmettre la méthode de travail d'une équipe à un agent IA.",
+  "owner": {
+    "name": "cmer81",
+    "url": "https://github.com/cmer81"
+  },
+  "plugins": [
+    {
+      "name": "agent-ready-repo",
+      "source": "./",
+      "description": "Transmet la méthode de travail d'une équipe à un agent IA : AGENTS.md et CLAUDE.md, ADR, feuille de route, définition de « terminé », preuves dans les PR.",
+      "author": {
+        "name": "cmer81",
+        "url": "https://github.com/cmer81"
+      },
+      "homepage": "https://github.com/cmer81/agent-ready-repo",
+      "repository": "https://github.com/cmer81/agent-ready-repo",
+      "license": "MIT",
+      "category": "productivity"
+    }
+  ]
+}
